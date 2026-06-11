@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="200" fill="#e1f5fe" />
+    <circle cx="200" cy="150" r="70" fill="#3498db" />
+    <rect x="130" y="220" width="140" height="120" rx="70" ry="70" fill="#3498db" />
+    <circle cx="170" cy="140" r="10" fill="#ffffff" />
+    <circle cx="230" cy="140" r="10" fill="#ffffff" />
+    <path d="M180,170 Q200,190 220,170" stroke="#ffffff" stroke-width="4" fill="none" />
+    <path d="M140,100 Q200,30 260,100" stroke="#e74c3c" stroke-width="5" fill="none" />
+    <text x="200" y="380" font-family="Arial" font-size="24" text-anchor="middle" fill="#2c3e50">Student
+        Profile</text>
+</svg> 

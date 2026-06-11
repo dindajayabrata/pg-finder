@@ -1,0 +1,115 @@
+<%- include('../partials/header', { title: pg.name }) %>
+
+    <div class="container">
+        <div class="pg-detail">
+            <div class="pg-header">
+                <div class="pg-title">
+                    <h1>
+                        <%= pg.name %>
+                    </h1>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i>
+                        <%= pg.location %>, <%= pg.city %>
+                    </p>
+                </div>
+                <div class="pg-price">
+                    <span class="price-label">Monthly Rent</span>
+                    <span class="price-value">₹<%= pg.price %></span>
+                </div>
+            </div>
+
+            <div class="pg-content">
+                <div class="pg-gallery">
+                    <% if (pg.images && pg.images.length) { %>
+                        <div class="main-image">
+                            <img src="/images/pgs/<%= pg.images[0] %>" alt="<%= pg.name %>" id="main-pg-image">
+                        </div>
+                        <% if (pg.images.length> 1) { %>
+                            <div class="thumbnails">
+                                <% pg.images.forEach((image, index)=> { %>
+                                    <div class="thumbnail <%= index === 0 ? 'active' : '' %>">
+                                        <img src="/images/pgs/<%= image %>" alt="<%= pg.name %> image <%= index+1 %>"
+                                            onclick="document.getElementById('main-pg-image').src='/images/pgs/<%= image %>'">
+                                    </div>
+                                    <% }); %>
+                            </div>
+                            <% } %>
+                                <% } else { %>
+                                    <div class="main-image">
+                                        <img src="/images/pgs/default-pg.svg" alt="<%= pg.name %>" id="main-pg-image">
+                                    </div>
+                                    <% } %>
+                </div>
+
+                <div class="pg-details">
+                    <div class="detail-section">
+                        <h2>About this PG</h2>
+                        <p class="description">
+                            <%= pg.description %>
+                        </p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>Amenities</h2>
+                        <% if (pg.amenities && pg.amenities.length) { %>
+                            <div class="amenities-list">
+                                <% pg.amenities.forEach(amenity=> { %>
+                                    <div class="amenity-item">
+                                        <i class="fas fa-check"></i>
+                                        <%= amenity %>
+                                    </div>
+                                    <% }); %>
+                            </div>
+                            <% } else { %>
+                                <p>No amenities listed</p>
+                                <% } %>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>Address</h2>
+                        <p class="address">
+                            <%= pg.address %>
+                        </p>
+                    </div>
+
+                    <div class="detail-section contact-section">
+                        <h2>Contact Information</h2>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>
+                                    <%= pg.contactPhone %>
+                                </span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>
+                                    <%= pg.contactEmail %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="tel:<%= pg.contactPhone %>" class="btn btn-primary">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
+                            <a href="mailto:<%= pg.contactEmail %>" class="btn btn-secondary">
+                                <i class="fas fa-envelope"></i> Send Email
+                            </a>
+                            <% if (locals.user) { %>
+                                <a href="/messages/new/<%= pg.id %>" class="btn btn-info">
+                                    <i class="fas fa-comment"></i> Send Message
+                                </a>
+                                <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="back-link">
+                <a href="/pgs/listings" class="btn">
+                    <i class="fas fa-arrow-left"></i> Back to Listings
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

@@ -1,0 +1,34 @@
+<%- include('./partials/header') %>
+
+    <div class="container">
+        <h1>Student Profiles</h1>
+
+        <!-- Simplified content -->
+        <section class="students-list">
+            <div class="action-bar">
+                <a href="/students/new" class="btn btn-primary">Register as Student</a>
+            </div>
+
+            <% if (students && students.length> 0) { %>
+                <div class="student-grid">
+                    <% students.forEach(student=> { %>
+                        <div class="student-card">
+                            <h3>
+                                <%= student.name %>
+                            </h3>
+                            <p>
+                                <%= student.university %>
+                            </p>
+                            <a href="/students/<%= student.id %>" class="btn btn-sm">View Profile</a>
+                        </div>
+                        <% }); %>
+                </div>
+                <% } else { %>
+                    <div class="no-results">
+                        <p>No student profiles found.</p>
+                    </div>
+                    <% } %>
+        </section>
+    </div>
+
+    <%- include('./partials/footer') %>

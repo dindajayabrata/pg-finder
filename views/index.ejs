@@ -1,0 +1,180 @@
+<%- include('partials/header', { title }) %>
+
+    <main id="main-content">
+        <section class="hero">
+            <div class="container">
+                <h1>Discover Your Ideal Student Living Space</h1>
+                <p class="hero-subtitle">Find the perfect PG accommodation or connect with fellow students effortlessly.
+                </p>
+                <form action="/pgs/listings" method="GET" class="search-form">
+                    <div class="search-input-group">
+                        <input type="text" name="city" placeholder="Enter city or university..."
+                            aria-label="City or University">
+                        <button type="submit" class="search-button">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="students-section">
+            <div class="container">
+                <h2>Connect with Your University Community</h2>
+                <p>Find potential roommates and students sharing your academic journey.</p>
+                <div class="student-search-container">
+                    <form action="/students" method="GET" class="search-form">
+                        <div class="search-input-group">
+                            <input type="text" name="university" placeholder="Enter university or college..."
+                                aria-label="University">
+                            <button type="submit" class="search-button">
+                                <i class="fas fa-users"></i> Find Students
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="cta-buttons">
+                    <a href="/students" class="btn btn-primary">Explore Student Profiles</a>
+                    <a href="/students/new" class="btn btn-secondary">Join Our Student Community</a>
+                </div>
+            </div>
+        </section>
+
+        <% if (featuredPgs && featuredPgs.length> 0) { %>
+            <section class="featured-pgs">
+                <div class="container">
+                    <h2>Top-Rated PG Accommodations</h2>
+                    <div class="pg-grid">
+                        <% featuredPgs.forEach(pg=> { %>
+                            <div class="pg-card">
+                                <a href="/pgs/<%= pg.id %>" class="pg-card-link">
+                                    <div class="pg-image-container">
+                                        <img src="/images/pgs/<%= pg.images && pg.images[0] ? pg.images[0] : 'default-pg.svg' %>"
+                                            alt="<%= pg.name %>" class="pg-image">
+                                    </div>
+                                    <div class="pg-details">
+                                        <h3>
+                                            <%= pg.name %>
+                                        </h3>
+                                        <p class="pg-location">
+                                            <%= pg.location %>, <%= pg.city %>
+                                        </p>
+                                        <p class="pg-price">₹<%= pg.price %>/month</p>
+                                        <button class="btn btn-details">View Details</button>
+                                    </div>
+                                </a>
+                            </div>
+                            <% }); %>
+                    </div>
+                    <div class="see-more">
+                        <a href="/pgs/listings" class="btn btn-primary">Discover More PGs</a>
+                    </div>
+                </div>
+            </section>
+            <% } %>
+
+                <% if (typeof recentStudents !=='undefined' && recentStudents.length> 0) { %>
+                    <section class="recent-students">
+                        <div class="container">
+                            <h2>Recently Joined Students</h2>
+                            <div class="student-grid">
+                                <% recentStudents.forEach(student=> { %>
+                                    <div class="student-card">
+                                        <a href="/students/<%= student.id %>" class="student-card-link">
+                                            <div class="student-header">
+                                                <img src="/images/students/default-student.jpg"
+                                                    alt="<%= student.name %>" class="student-avatar">
+                                                <div class="student-info">
+                                                    <h3>
+                                                        <%= student.name %>
+                                                    </h3>
+                                                    <p class="university">
+                                                        <%= student.university %>
+                                                    </p>
+                                                    <% if (student.course) { %>
+                                                        <p class="course">
+                                                            <%= student.course %>, Year <%= student.year || 'N/A' %>
+                                                        </p>
+                                                        <% } %>
+                                                            <p class="looking-for">Looking for: <%= student.lookingFor
+                                                                    %>
+                                                            </p>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-sm btn-view-profile">View Profile</button>
+                                        </a>
+                                    </div>
+                                    <% }); %>
+                            </div>
+                            <div class="see-more">
+                                <a href="/students" class="btn btn-primary">See All Student Profiles</a>
+                            </div>
+                        </div>
+                    </section>
+                    <% } %>
+
+                        <section class="features">
+                            <div class="container">
+                                <h2>Why Choose Our Platform?</h2>
+                                <div class="features-grid">
+                                    <div class="feature">
+                                        <i class="fas fa-home feature-icon"></i>
+                                        <h3>Extensive PG Listings</h3>
+                                        <p>Explore a wide range of verified PG accommodations with detailed information
+                                            and high-quality photos.</p>
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-users feature-icon"></i>
+                                        <h3>University Community</h3>
+                                        <p>Connect with students from your university, find roommates, and build your
+                                            social network.</p>
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-wallet feature-icon"></i>
+                                        <h3>Tailored Budget Options</h3>
+                                        <p>Filter accommodations based on your budget, location preferences, and
+                                            specific requirements.</p>
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-comments feature-icon"></i>
+                                        <h3>Direct Communication</h3>
+                                        <p>Communicate directly with PG owners and potential roommates through our
+                                            integrated messaging system.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="owner-section">
+                            <div class="container">
+                                <h2>List Your PG and Reach More Students</h2>
+                                <p>Maximize your occupancy and connect with students seeking quality accommodations.</p>
+                                <div class="owner-benefits">
+                                    <div class="benefit">
+                                        <i class="fas fa-list-alt benefit-icon"></i>
+                                        <h3>Simplified Listing Process</h3>
+                                        <p>Create and manage your PG listings with our intuitive and easy-to-use
+                                            interface.</p>
+                                    </div>
+                                    <div class="benefit">
+                                        <i class="fas fa-envelope benefit-icon"></i>
+                                        <h3>Direct Student Inquiries</h3>
+                                        <p>Receive and manage inquiries from interested students directly through the
+                                            platform.</p>
+                                    </div>
+                                    <div class="benefit">
+                                        <i class="fas fa-chart-line benefit-icon"></i>
+                                        <h3>Performance Analytics</h3>
+                                        <p>Track your listing performance and optimize your occupancy rates with our
+                                            comprehensive analytics tools.</p>
+                                    </div>
+                                </div>
+                                <div class="cta-buttons">
+                                    <a href="/owner/register" class="btn btn-primary">List Your PG Now</a>
+                                    <a href="/owner/login" class="btn btn-secondary">Owner Login</a>
+                                </div>
+                            </div>
+                        </section>
+    </main>
+
+    <%- include('partials/footer') %>

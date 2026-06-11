@@ -1,0 +1,139 @@
+<%- include('../partials/header') %>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="student-profile-header">
+                <img src="/images/students/default-student.jpg" alt="<%= student.name %>" class="profile-avatar">
+                <div>
+                    <h1>
+                        <%= student.name %>'s Profile
+                    </h1>
+                    <p class="creation-date">Member since <%= new Date(student.createdAt).toLocaleDateString() %>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section main-info">
+                <h2>Student Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">University/College:</span>
+                        <span class="value">
+                            <%= student.university %>
+                        </span>
+                    </div>
+
+                    <% if (student.course) { %>
+                        <div class="info-item">
+                            <span class="label">Course/Program:</span>
+                            <span class="value">
+                                <%= student.course %>
+                            </span>
+                        </div>
+                        <% } %>
+
+                            <% if (student.year) { %>
+                                <div class="info-item">
+                                    <span class="label">Year of Study:</span>
+                                    <span class="value">
+                                        <%= student.year %>
+                                    </span>
+                                </div>
+                                <% } %>
+
+                                    <div class="info-item">
+                                        <span class="label">Gender:</span>
+                                        <span class="value">
+                                            <%= student.gender %>
+                                        </span>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span class="label">Looking For:</span>
+                                        <span class="value">
+                                            <%= student.lookingFor %>
+                                        </span>
+                                    </div>
+
+                                    <% if (student.budgetMin || student.budgetMax) { %>
+                                        <div class="info-item">
+                                            <span class="label">Budget:</span>
+                                            <span class="value">
+                                                <% if (student.budgetMin && student.budgetMax) { %>
+                                                    ₹<%= student.budgetMin %> - ₹<%= student.budgetMax %>
+                                                            <% } else if (student.budgetMax) { %>
+                                                                Up to ₹<%= student.budgetMax %>
+                                                                    <% } else if (student.budgetMin) { %>
+                                                                        From ₹<%= student.budgetMin %>
+                                                                            <% } %>
+                                            </span>
+                                        </div>
+                                        <% } %>
+                </div>
+            </div>
+
+            <% if (student.preferredLocations && student.preferredLocations.length> 0) { %>
+                <div class="profile-section">
+                    <h2>Preferred Locations</h2>
+                    <div class="tags">
+                        <% student.preferredLocations.forEach(location=> { %>
+                            <span class="tag">
+                                <%= location %>
+                            </span>
+                            <% }); %>
+                    </div>
+                </div>
+                <% } %>
+
+                    <% if (student.bio) { %>
+                        <div class="profile-section">
+                            <h2>About Me</h2>
+                            <p class="bio">
+                                <%= student.bio %>
+                            </p>
+                        </div>
+                        <% } %>
+
+                            <% if (student.interests && student.interests.length> 0) { %>
+                                <div class="profile-section">
+                                    <h2>Interests & Hobbies</h2>
+                                    <div class="tags">
+                                        <% student.interests.forEach(interest=> { %>
+                                            <span class="tag">
+                                                <%= interest %>
+                                            </span>
+                                            <% }); %>
+                                    </div>
+                                </div>
+                                <% } %>
+
+                                    <div class="profile-section contact">
+                                        <h2>Contact Information</h2>
+                                        <div class="info-grid">
+                                            <div class="info-item">
+                                                <span class="label">Email:</span>
+                                                <span class="value"><a href="mailto:<%= student.email %>">
+                                                        <%= student.email %>
+                                                    </a></span>
+                                            </div>
+
+                                            <% if (student.phone) { %>
+                                                <div class="info-item">
+                                                    <span class="label">Phone:</span>
+                                                    <span class="value"><a href="tel:<%= student.phone %>">
+                                                            <%= student.phone %>
+                                                        </a></span>
+                                                </div>
+                                                <% } %>
+                                        </div>
+                                    </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/students" class="btn btn-secondary">Back to Students</a>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

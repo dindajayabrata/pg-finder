@@ -1,0 +1,69 @@
+<%- include('../partials/header', { title }) %>
+
+    <div class="container">
+        <div class="messages-section">
+            <h1>Compose Message</h1>
+
+            <div class="messages-tabs">
+                <a href="/messages" class="tab <%= currentTab === 'inbox' ? 'active' : '' %>">
+                    <i class="fas fa-inbox"></i> Inbox
+                </a>
+                <a href="/messages/sent" class="tab <%= currentTab === 'sent' ? 'active' : '' %>">
+                    <i class="fas fa-paper-plane"></i> Sent
+                </a>
+                <a href="/messages/new" class="tab <%= currentTab === 'compose' ? 'active' : '' %>">
+                    <i class="fas fa-edit"></i> Compose
+                </a>
+            </div>
+
+            <% if (typeof errors !=='undefined' && errors.length) { %>
+                <div class="alert alert-danger">
+                    <ul>
+                        <% errors.forEach(error=> { %>
+                            <li>
+                                <%= error.msg %>
+                            </li>
+                            <% }); %>
+                    </ul>
+                </div>
+                <% } %>
+
+                    <div class="message-compose">
+                        <form action="/messages" method="POST">
+                            <% if (pg) { %>
+                                <div class="pg-info">
+                                    <h3>Inquiry about: <%= pg.name %>
+                                    </h3>
+                                    <p><i class="fas fa-map-marker-alt"></i>
+                                        <%= pg.location %>, <%= pg.city %>
+                                    </p>
+                                    <input type="hidden" name="pgId" value="<%= pg.id %>">
+                                </div>
+                                <% } %>
+
+                                    <div class="form-group">
+                                        <label for="subject">Subject</label>
+                                        <input type="text" id="subject" name="subject" required
+                                            value="<%= typeof formData !== 'undefined' ? formData.subject : (pg ? 'Inquiry about ' + pg.name : '') %>">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="content">Message</label>
+                                        <textarea id="content" name="content" rows="8"
+                                            required><%= typeof formData !== 'undefined' ? formData.content : '' %></textarea>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-paper-plane"></i> Send Message
+                                        </button>
+                                        <a href="/messages" class="btn btn-secondary">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                        </form>
+                    </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

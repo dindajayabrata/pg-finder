@@ -1,0 +1,105 @@
+<%- include('../partials/header', { title }) %>
+
+    <div class="container">
+        <div class="auth-form wide-form">
+            <h1>Register as PG Owner</h1>
+            <p class="lead">Create an account to list your PG accommodations</p>
+
+            <% if (typeof errors !=='undefined' && errors.length) { %>
+                <div class="alert alert-danger">
+                    <ul>
+                        <% errors.forEach(error=> { %>
+                            <li>
+                                <%= error.msg %>
+                            </li>
+                            <% }); %>
+                    </ul>
+                </div>
+                <% } %>
+
+                    <form action="/owner/register" method="POST" class="owner-form">
+                        <h2>Basic Information</h2>
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required
+                                value="<%= typeof data !== 'undefined' ? data.name : '' %>">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required
+                                    value="<%= typeof data !== 'undefined' ? data.email : '' %>">
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required
+                                    value="<%= typeof data !== 'undefined' ? data.phone : '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" required>
+                                <small class="form-text">Password must be at least 6 characters long</small>
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+                        </div>
+
+                        <h2>Address Information</h2>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address"
+                                rows="3"><%= typeof data !== 'undefined' ? data.address : '' %></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group third">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" required
+                                    value="<%= typeof data !== 'undefined' ? data.city : '' %>">
+                            </div>
+
+                            <div class="form-group third">
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="state" required
+                                    value="<%= typeof data !== 'undefined' ? data.state : '' %>">
+                            </div>
+
+                            <div class="form-group third">
+                                <label for="pincode">Pincode</label>
+                                <input type="text" id="pincode" name="pincode" required
+                                    value="<%= typeof data !== 'undefined' ? data.pincode : '' %>">
+                            </div>
+                        </div>
+
+                        <h2>About You</h2>
+                        <div class="form-group">
+                            <label for="description">Brief Description</label>
+                            <textarea id="description" name="description" rows="4"
+                                placeholder="Tell us a bit about yourself and your properties"><%= typeof data !== 'undefined' ? data.description : '' %></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Register
+                            </button>
+                            <a href="/owner/login" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Login
+                            </a>
+                        </div>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="/owner/login">Login here</a></p>
+                    </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

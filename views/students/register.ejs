@@ -1,0 +1,114 @@
+<%- include('../partials/header', { title: 'Student Registration' }) %>
+
+    <div class="container">
+        <div class="auth-form registration-form">
+            <h1>Student Registration</h1>
+            <p class="lead">Create a student account to find the perfect PG accommodation.</p>
+
+            <% if (typeof errors !=='undefined' && errors.length) { %>
+                <div class="alert alert-danger">
+                    <ul>
+                        <% errors.forEach(error=> { %>
+                            <li>
+                                <%= error.msg %>
+                            </li>
+                            <% }); %>
+                    </ul>
+                </div>
+                <% } %>
+
+                    <form action="/auth/register" method="POST" class="student-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required
+                                value="<%= typeof data !== 'undefined' ? data.name : '' %>">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required
+                                    value="<%= typeof data !== 'undefined' ? data.email : '' %>">
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone"
+                                    value="<%= typeof data !== 'undefined' ? data.phone : '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" required>
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="university">University/College</label>
+                                <input type="text" id="university" name="university" required
+                                    value="<%= typeof data !== 'undefined' ? data.university : '' %>">
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="course">Course</label>
+                                <input type="text" id="course" name="course"
+                                    value="<%= typeof data !== 'undefined' ? data.course : '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="year">Year of Study</label>
+                                <select id="year" name="year">
+                                    <option value="">Select Year</option>
+                                    <option value="1" <%=typeof data !=='undefined' && data.year==='1' ? 'selected' : ''
+                                        %>>First Year</option>
+                                    <option value="2" <%=typeof data !=='undefined' && data.year==='2' ? 'selected' : ''
+                                        %>>Second Year</option>
+                                    <option value="3" <%=typeof data !=='undefined' && data.year==='3' ? 'selected' : ''
+                                        %>>Third Year</option>
+                                    <option value="4" <%=typeof data !=='undefined' && data.year==='4' ? 'selected' : ''
+                                        %>>Fourth Year</option>
+                                    <option value="Postgraduate" <%=typeof data !=='undefined' &&
+                                        data.year==='Postgraduate' ? 'selected' : '' %>>Postgraduate</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male" <%=typeof data !=='undefined' && data.gender==='Male'
+                                        ? 'selected' : '' %>>Male</option>
+                                    <option value="Female" <%=typeof data !=='undefined' && data.gender==='Female'
+                                        ? 'selected' : '' %>>Female</option>
+                                    <option value="Other" <%=typeof data !=='undefined' && data.gender==='Other'
+                                        ? 'selected' : '' %>>Other</option>
+                                    <option value="Prefer not to say" <%=typeof data !=='undefined' &&
+                                        data.gender==='Prefer not to say' ? 'selected' : '' %>>Prefer not to say
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Register
+                            </button>
+                            <a href="/auth/login" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Login
+                            </a>
+                        </div>
+                    </form>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

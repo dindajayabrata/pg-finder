@@ -1,0 +1,137 @@
+<%- include('../partials/header', { title: 'Edit Profile' }) %>
+
+    <div class="container">
+        <div class="auth-form registration-form">
+            <h1>Edit Your Profile</h1>
+            <p class="lead">Update your information to help find the perfect PG accommodation.</p>
+
+            <% if (typeof errors !=='undefined' && errors.length) { %>
+                <div class="alert alert-danger">
+                    <ul>
+                        <% errors.forEach(error=> { %>
+                            <li>
+                                <%= error.msg %>
+                            </li>
+                            <% }); %>
+                    </ul>
+                </div>
+                <% } %>
+
+                    <form action="/students/edit" method="POST" class="student-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required value="<%= student.name %>">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required value="<%= student.email %>">
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" value="<%= student.phone || '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="university">University/College</label>
+                                <input type="text" id="university" name="university" required
+                                    value="<%= student.university %>">
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="course">Course</label>
+                                <input type="text" id="course" name="course" value="<%= student.course || '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="year">Year of Study</label>
+                                <select id="year" name="year">
+                                    <option value="">Select Year</option>
+                                    <option value="1" <%=student.year===1 ? 'selected' : '' %>>First Year</option>
+                                    <option value="2" <%=student.year===2 ? 'selected' : '' %>>Second Year</option>
+                                    <option value="3" <%=student.year===3 ? 'selected' : '' %>>Third Year</option>
+                                    <option value="4" <%=student.year===4 ? 'selected' : '' %>>Fourth Year</option>
+                                    <option value="Postgraduate" <%=student.year==='Postgraduate' ? 'selected' : '' %>
+                                        >Postgraduate</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male" <%=student.gender==='Male' ? 'selected' : '' %>>Male</option>
+                                    <option value="Female" <%=student.gender==='Female' ? 'selected' : '' %>>Female
+                                    </option>
+                                    <option value="Other" <%=student.gender==='Other' ? 'selected' : '' %>>Other
+                                    </option>
+                                    <option value="Prefer not to say" <%=student.gender==='Prefer not to say'
+                                        ? 'selected' : '' %>>Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="lookingFor">Looking For</label>
+                                <select id="lookingFor" name="lookingFor">
+                                    <option value="Any" <%=student.lookingFor==='Any' ? 'selected' : '' %>>Any</option>
+                                    <option value="PG" <%=student.lookingFor==='PG' ? 'selected' : '' %>>PG</option>
+                                    <option value="Flatmate" <%=student.lookingFor==='Flatmate' ? 'selected' : '' %>
+                                        >Flatmate</option>
+                                    <option value="Hostel" <%=student.lookingFor==='Hostel' ? 'selected' : '' %>>Hostel
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="preferredLocations">Preferred Locations (comma separated)</label>
+                                <input type="text" id="preferredLocations" name="preferredLocations"
+                                    value="<%= Array.isArray(student.preferredLocations) ? student.preferredLocations.join(', ') : '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="budgetMin">Min Budget (₹)</label>
+                                <input type="number" id="budgetMin" name="budgetMin"
+                                    value="<%= student.budgetMin || '' %>">
+                            </div>
+
+                            <div class="form-group half">
+                                <label for="budgetMax">Max Budget (₹)</label>
+                                <input type="number" id="budgetMax" name="budgetMax"
+                                    value="<%= student.budgetMax || '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bio">About Yourself</label>
+                            <textarea id="bio" name="bio" rows="4"><%= student.bio || '' %></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interests">Interests (comma separated)</label>
+                            <input type="text" id="interests" name="interests"
+                                value="<%= Array.isArray(student.interests) ? student.interests.join(', ') : '' %>">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <a href="/students/<%= student.id %>" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

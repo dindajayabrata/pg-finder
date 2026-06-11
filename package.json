@@ -1,0 +1,31 @@
+{
+    "name": "pg-finder",
+    "version": "1.0.0",
+    "description": "PG Finder - Your Perfect Home Away From Home",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "nodemon app.js",
+        "test": "echo \"Error: no tests specified\" && exit 1"
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.2",
+        "body-parser": "^2.2.0",
+        "compression": "^1.8.0",
+        "connect-flash": "^0.1.1",
+        "cookie-parser": "^1.4.7",
+        "dotenv": "^16.0.3",
+        "ejs": "^3.1.10",
+        "express": "^4.21.2",
+        "express-session": "^1.18.1",
+        "express-validator": "^7.2.1",
+        "helmet": "^6.2.0",
+        "jsonwebtoken": "^9.0.2",
+        "mongoose": "^8.4.1",
+        "multer": "^1.4.5-lts.2"
+    },
+    "devDependencies": {
+        "morgan": "^1.10.0",
+        "nodemon": "^2.0.22"
+    }
+}

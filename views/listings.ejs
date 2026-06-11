@@ -1,0 +1,64 @@
+<!-- filepath: d:\New Volume\BusinessProject\PG finder\views\listings.ejs -->
+<%- include('partials/header', { title }) %>
+
+    <div class="container">
+        <h1>PG Accommodations</h1>
+
+        <div class="filter-form">
+            <form action="/pgs/listings" method="GET">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="City" value="<%= searchParams.city || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="minPrice">Min Price</label>
+                    <input type="number" id="minPrice" name="minPrice" placeholder="Min Price"
+                        value="<%= searchParams.minPrice || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="maxPrice">Max Price</label>
+                    <input type="number" id="maxPrice" name="maxPrice" placeholder="Max Price"
+                        value="<%= searchParams.maxPrice || '' %>">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+
+        <div class="action-bar">
+            <div></div>
+            <a href="/pgs/new" class="btn btn-primary">List New PG</a>
+        </div>
+
+        <% if (pgs.length) { %>
+            <div class="pg-grid">
+                <% pgs.forEach(pg=> { %>
+                    <div class="pg-card">
+                        <img src="<%= pg.images && pg.images.length ? `/images/pgs/${pg.images[0]}` : '/images/pgs/default-pg.svg' %>"
+                            alt="<%= pg.name %>" class="pg-image">
+                        <h3>
+                            <%= pg.name %>
+                        </h3>
+                        <p><i class="fas fa-map-marker-alt"></i>
+                            <%= pg.city %>, <%= pg.location %>
+                        </p>
+                        <p class="price">₹<%= pg.price %>/month</p>
+                        <p>
+                            <%= pg.description ? pg.description.substring(0, 100) + (pg.description.length> 100 ? '...'
+                                : '') : '' %>
+                        </p>
+                        <a href="/pgs/<%= pg.id %>" class="btn btn-primary">View Details</a>
+                    </div>
+                    <% }); %>
+            </div>
+            <% } else { %>
+                <div class="no-results">
+                    <h3>No PGs found matching your criteria</h3>
+                    <p>Try adjusting your search filters or check back later.</p>
+                </div>
+                <% } %>
+    </div>
+
+    <%- include('partials/footer') %>

@@ -1,0 +1,17 @@
+<%- include('partials/header', { title }) %>
+
+    <div class="container">
+        <h1>500 - Server Error</h1>
+        <p>Something went wrong on our end. Please try again later.</p>
+
+        <% if (typeof error !=='undefined' && error) { %>
+            <div class="error-details">
+                <h3>Error Details:</h3>
+                <pre><%= JSON.stringify(error, null, 2) %></pre>
+            </div>
+            <% } %>
+
+                <a href="/" class="btn btn-primary">Back to Home</a>
+    </div>
+
+    <%- include('partials/footer') %>

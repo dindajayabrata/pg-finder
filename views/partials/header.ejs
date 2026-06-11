@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/"><i class="fas fa-home"></i> Home</a>
+            <a href="/pgs/listings"><i class="fas fa-building"></i> Listings</a>
+            <a href="/students"><i class="fas fa-user-graduate"></i> Students</a>
+            <a href="/contact"><i class="fas fa-envelope"></i> Contact</a>
+
+            <div class="nav-user">
+                <% if (locals.user) { %>
+                    <a href="/messages"><i class="fas fa-inbox"></i> Messages</a>
+                    <div class="user-dropdown">
+                        <div class="user-info">
+                            <img src="/images/students/default-student.svg" alt="<%= user.name %>" class="user-avatar">
+                            <span>
+                                <%= user.name %>
+                            </span>
+                        </div>
+                        <div class="user-menu">
+                            <a href="/students/<%= user.id %>"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="/students/edit"><i class="fas fa-edit"></i> Edit Profile</a>
+                            <a href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                    <% } else if (locals.owner) { %>
+                        <a href="/owners/messages"><i class="fas fa-inbox"></i> Messages</a>
+                        <div class="user-dropdown">
+                            <div class="user-info">
+                                <img src="/images/owners/default-owner.svg" alt="<%= owner.name %>" class="user-avatar">
+                                <span>
+                                    <%= owner.name %> (Owner)
+                                </span>
+                            </div>
+                            <div class="user-menu">
+                                <a href="/owners/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                                <a href="/owners/profile"><i class="fas fa-edit"></i> Edit Profile</a>
+                                <a href="/owners/pgs/new"><i class="fas fa-plus"></i> Add New PG</a>
+                                <a href="/owner/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                        <% } else { %>
+                            <a href="/auth/login"><i class="fas fa-sign-in-alt"></i> Student Login</a>
+                            <a href="/owner/login"><i class="fas fa-building"></i> Owner Login</a>
+                            <% } %>
+            </div>
+        </nav>
+    </header>
+
+    <% if (locals.success && success.length) { %>
+        <div class="alert alert-success">
+            <%= success %>
+        </div>
+        <% } %>
+
+            <% if (locals.error && error.length) { %>
+                <div class="alert alert-danger">
+                    <%= error %>
+                </div>
+                <% } %>

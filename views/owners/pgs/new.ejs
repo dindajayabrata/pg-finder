@@ -1,0 +1,146 @@
+<%- include('../../partials/header', { title }) %>
+
+    <div class="container">
+        <div class="pg-form-container">
+            <div class="form-header">
+                <h1>Add New PG</h1>
+                <p class="lead">List your PG accommodation to connect with students</p>
+
+                <% if (typeof errors !=='undefined' && errors.length) { %>
+                    <div class="alert alert-danger">
+                        <ul>
+                            <% errors.forEach(error=> { %>
+                                <li>
+                                    <%= error.msg %>
+                                </li>
+                                <% }); %>
+                        </ul>
+                    </div>
+                    <% } %>
+            </div>
+
+            <form action="/owners/pgs" method="POST" class="pg-form">
+                <div class="form-section">
+                    <h2>Basic Information</h2>
+                    <div class="form-group">
+                        <label for="name">PG Name</label>
+                        <input type="text" id="name" name="name" required
+                            value="<%= typeof formData !== 'undefined' ? formData.name : '' %>">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4" required
+                            placeholder="Describe your PG, its surroundings, and what makes it special"><%= typeof formData !== 'undefined' ? formData.description : '' %></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="price">Monthly Rent (₹)</label>
+                            <input type="number" id="price" name="price" min="0" required
+                                value="<%= typeof formData !== 'undefined' ? formData.price : '' %>">
+                        </div>
+
+                        <div class="form-group half">
+                            <label for="roomType">Room Type</label>
+                            <select id="roomType" name="roomType" required>
+                                <option value="">Select Room Type</option>
+                                <option value="Single" <%=typeof formData !=='undefined' && formData.roomType==='Single'
+                                    ? 'selected' : '' %>>Single</option>
+                                <option value="Double" <%=typeof formData !=='undefined' && formData.roomType==='Double'
+                                    ? 'selected' : '' %>>Double</option>
+                                <option value="Triple" <%=typeof formData !=='undefined' && formData.roomType==='Triple'
+                                    ? 'selected' : '' %>>Triple</option>
+                                <option value="Dormitory" <%=typeof formData !=='undefined' &&
+                                    formData.roomType==='Dormitory' ? 'selected' : '' %>>Dormitory</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="gender">For Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male" <%=typeof formData !=='undefined' && formData.gender==='Male'
+                                    ? 'selected' : '' %>>Male</option>
+                                <option value="Female" <%=typeof formData !=='undefined' && formData.gender==='Female'
+                                    ? 'selected' : '' %>>Female</option>
+                                <option value="Any" <%=typeof formData !=='undefined' && formData.gender==='Any'
+                                    ? 'selected' : '' %>>Any</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group half">
+                            <label for="availableRooms">Available Rooms</label>
+                            <input type="number" id="availableRooms" name="availableRooms" min="0" required
+                                value="<%= typeof formData !== 'undefined' ? formData.availableRooms : '1' %>">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Location</h2>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" required
+                                value="<%= typeof formData !== 'undefined' ? formData.city : '' %>">
+                        </div>
+
+                        <div class="form-group half">
+                            <label for="location">Area/Locality</label>
+                            <input type="text" id="location" name="location" required
+                                value="<%= typeof formData !== 'undefined' ? formData.location : '' %>">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Complete Address</label>
+                        <textarea id="address" name="address" rows="3"
+                            required><%= typeof formData !== 'undefined' ? formData.address : '' %></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Amenities & Features</h2>
+                    <div class="form-group">
+                        <label for="amenities">Amenities (comma-separated)</label>
+                        <input type="text" id="amenities" name="amenities"
+                            placeholder="WiFi, AC, Washing Machine, Food, Power Backup, etc."
+                            value="<%= typeof formData !== 'undefined' ? formData.amenities : '' %>">
+                        <small class="form-text">Enter amenities separated by commas (e.g., WiFi, AC, Washing
+                            Machine)</small>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Contact Information</h2>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="contactPhone">Contact Phone</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" required
+                                value="<%= typeof formData !== 'undefined' ? formData.contactPhone : '' %>">
+                        </div>
+
+                        <div class="form-group half">
+                            <label for="contactEmail">Contact Email</label>
+                            <input type="email" id="contactEmail" name="contactEmail" required
+                                value="<%= typeof formData !== 'undefined' ? formData.contactEmail : '' %>">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Add PG Listing
+                    </button>
+                    <a href="/owners/dashboard" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <%- include('../../partials/footer') %>
